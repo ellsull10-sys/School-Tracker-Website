@@ -1,1 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Tracker — Your Digital Diary & Study Workspace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        mintBase: '#F1F6F3',
+                        mintSurface: '#E6EFEA',
+                        espresso: '#181815',
+                        sage: '#6C7771',
+                        pastelMint: '#D6F5E3',
+                        pastelMintInk: '#0B5D38',
+                        pastelBlue: '#DCEEFF',
+                        pastelBlueInk: '#0F4C81',
+                        pastelAmber: '#FDEBC8',
+                        pastelAmberInk: '#784B00',
+                        pastelPink: '#FADCE0',
+                        pastelPinkInk: '#881B2E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F6F3;
+            color: #181815;
+            overflow-x: hidden;
+        }
 
+        h1, h2, h3, h4, .font-outfit {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        /* Authentic App Bento Card Surface */
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(24, 24, 21, 0.07);
+            border-radius: 28px;
+            box-shadow: 0 12px 34px rgba(24, 34, 28, 0.04), 0 2px 8px rgba(24, 34, 28, 0.02);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 44px rgba(24, 34, 28, 0.08);
+        }
+
+        /* Realistic Mac / Desktop Window Frame */
+        .desktop-frame {
+            background: #FFFFFF;
+            border-radius: 22px;
+            border: 1px solid rgba(24, 24, 21, 0.1);
+            box-shadow: 0 28px 70px -15px rgba(15, 23, 42, 0.14), 0 4px 18px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+        }
+
+        .desktop-titlebar {
+            height: 38px;
+            background: #F8FAF9;
+            border-bottom: 1px solid rgba(24, 24, 21, 0.06);
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 8px;
+        }
+
+        .traffic-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        /* Realistic iPhone PWA Bezel */
+        .phone-frame {
+            background: #181815;
+            border-radius: 46px;
+            padding: 11px;
+            box-shadow: 0 28px 65px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+            position: relative;
+        }
+
+        .phone-screen {
+            border-radius: 36px;
+            overflow: hidden;
+            background: #F1F6F3;
+            position: relative;
+        }
+
+        /* Pill Button Matching App Accent Gradient */
+        .btn-launch {
+            background: linear-gradient(135deg, #475569, #0F172A);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        .btn-launch:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+        }
+
+        .btn-launch:active {
+            transform: scale(0.96);
+        }
+
+        /* Interactive Tab Pill */
+        .tab-btn {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #475569, #0F172A);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pastelMint selection:text-pastelMintInk">
+
+    <!-- Sticky Glass Header -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-[#F1F6F3]/85 backdrop-blur-xl border-b border-black/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-600 to-slate-900 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-clipboard-check text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-outfit font-extrabold text-xl leading-none tracking-tight text-espresso">School Tracker</span>
+                    <span class="text-[11px] font-semibold text-sage tracking-wider uppercase mt-0.5">Digital Diary PWA</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-sage">
+                <a href="#preview" class="hover:text-espresso transition-colors">Interactive Tour</a>
+                <a href="#mobile-pwa" class="hover:text-espresso transition-colors">Mobile & Desktop</a>
+                <a href="#features" class="hover:text-espresso transition-colors">Features</a>
+                <a href="#install" class="hover:text-espresso transition-colors">Install PWA</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="btn-launch px-5 py-2.5 rounded-full text-sm font-outfit font-bold inline-flex items-center gap-2">
+                    <span>Launch App</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Product Launch Section -->
+    <section class="pt-28 pb-16 lg:pt-36 lg:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastelMint text-pastelMintInk text-xs font-bold tracking-wide uppercase mb-6 border border-emerald-900/10">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                Progressive Web App • Desktop & iOS / Android
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-espresso leading-[1.06] mb-6">
+                Your school life, <br class="hidden sm:inline">in one clean workspace.
+            </h1>
+            <p class="text-base sm:text-xl text-sage font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
+                An all-in-one digital diary built for students. Track subject health, scan your timetable with OCR, chat in class servers, study with a Socratic AI tutor, and control Spotify without switching tabs.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3.5">
+                <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="btn-launch px-8 py-4 rounded-full font-outfit font-bold text-base inline-flex items-center gap-2.5">
+                    <span>Open School Tracker</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+                <a href="#install" class="px-7 py-4 rounded-full font-outfit font-bold text-base bg-white text-espresso border border-black/10 hover:bg-mintSurface transition-colors inline-flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-sage"></i>
+                    <span>Install on Phone</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Dual-Device Composition (Desktop + Mobile Overlap) -->
+        <div class="mt-14 lg:mt-20 relative max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Widescreen Desktop Frame -->
+                <div class="lg:col-span-9">
+                    <div class="desktop-frame">
+                        <div class="desktop-titlebar">
+                            <span class="traffic-dot bg-[#FF5F56]"></span>
+                            <span class="traffic-dot bg-[#FFBD2E]"></span>
+                            <span class="traffic-dot bg-[#27C93F]"></span>
+                            <div class="mx-auto px-4 py-1 rounded-md bg-black/[0.04] text-[11px] font-medium text-sage flex items-center gap-1.5">
+                                <i class="fa-solid fa-lock text-[9px]"></i>
+                                <span>ellsull10-sys.github.io/School-tracker</span>
+                            </div>
+                        </div>
+                        <img src="Screenshot 2026-11-29 133412.jpg" onerror="this.onerror=null;this.src='Screenshot 2026-11-29 133412_2.jpg';" alt="School Tracker Desktop Dashboard" class="w-full h-auto block">
+                    </div>
+                </div>
+
+                <!-- Companion iPhone PWA Frame -->
+                <div class="lg:col-span-3 max-w-[270px] sm:max-w-[290px] mx-auto lg:mx-0 lg:-ml-12 z-10">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <img src="IMG_2353.jpg" alt="School Tracker Mobile PWA Dashboard" class="w-full h-auto block">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Spec Strip -->
+    <section class="py-8 border-y border-black/5 bg-white/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <div class="font-outfit font-extrabold text-2xl sm:text-3xl text-espresso">10-Day & 5-Day</div>
+                <div class="text-xs sm:text-sm font-medium text-sage mt-0.5">Automatic Timetable Cycles</div>
+            </div>
+            <div>
+                <div class="font-outfit font-extrabold text-2xl sm:text-3xl text-espresso">OCR & PDF</div>
+                <div class="text-xs sm:text-sm font-medium text-sage mt-0.5">Instant Timetable Scanner</div>
+            </div>
+            <div>
+                <div class="font-outfit font-extrabold text-2xl sm:text-3xl text-espresso">Real-Time</div>
+                <div class="text-xs sm:text-sm font-medium text-sage mt-0.5">Cloud Sync & Class Servers</div>
+            </div>
+            <div>
+                <div class="font-outfit font-extrabold text-2xl sm:text-3xl text-espresso">100% Installable</div>
+                <div class="text-xs sm:text-sm font-medium text-sage mt-0.5">Standalone iOS & Desktop PWA</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product Tour (Switch between real desktop screenshots) -->
+    <section id="preview" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-pastelMintInk bg-pastelMint px-3 py-1 rounded-full">Interactive Tour</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold mt-4 mb-3">Explore every workspace.</h2>
+            <p class="text-sage text-base sm:text-lg">Click through each tab below to see how the desktop app adapts from daily planning to live study sessions.</p>
+        </div>
+
+        <!-- Tab Selector Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="tour-tabs">
+            <button type="button" onclick="switchTourTab(0)" class="tab-btn active px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-solid fa-house"></i>
+                <span>Bento Dashboard</span>
+            </button>
+            <button type="button" onclick="switchTourTab(1)" class="tab-btn px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Full Calendar</span>
+            </button>
+            <button type="button" onclick="switchTourTab(2)" class="tab-btn px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI Tutor</span>
+            </button>
+            <button type="button" onclick="switchTourTab(3)" class="tab-btn px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-solid fa-comments"></i>
+                <span>Class Servers</span>
+            </button>
+            <button type="button" onclick="switchTourTab(4)" class="tab-btn px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-brands fa-spotify text-[#1DB954]"></i>
+                <span>Study Beats</span>
+            </button>
+            <button type="button" onclick="switchTourTab(5)" class="tab-btn px-5 py-2.5 rounded-full text-sm font-outfit font-bold bg-white text-espresso border border-black/10 flex items-center gap-2">
+                <i class="fa-solid fa-palette"></i>
+                <span>Custom Themes</span>
+            </button>
+        </div>
+
+        <!-- Active Tour Stage -->
+        <div class="bento-card p-4 sm:p-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                    <div class="desktop-frame">
+                        <div class="desktop-titlebar">
+                            <span class="traffic-dot bg-[#FF5F56]"></span>
+                            <span class="traffic-dot bg-[#FFBD2E]"></span>
+                            <span class="traffic-dot bg-[#27C93F]"></span>
+                            <span id="tour-window-label" class="ml-3 text-xs font-semibold text-sage">Dashboard — School Tracker</span>
+                        </div>
+                        <img id="tour-image" src="Screenshot 2026-11-29 133426.jpg" onerror="this.onerror=null;this.src='Screenshot 2026-11-29 133426_2.jpg';" alt="School Tracker Workspace Preview" class="w-full h-auto block transition-opacity duration-200">
+                    </div>
+                </div>
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-6 px-2">
+                    <div>
+                        <div id="tour-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pastelMint text-pastelMintInk mb-3">
+                            Daily Overview
+                        </div>
+                        <h3 id="tour-title" class="text-2xl sm:text-3xl font-extrabold text-espresso mb-3">
+                            Everything due, right up front.
+                        </h3>
+                        <p id="tour-desc" class="text-sage text-base leading-relaxed">
+                            The 2-column Bento layout keeps your Subject Health bar, daily study goal ring, live Geelong BOM weather widget, current homework inbox, and mini calendar visible at a single glance.
+                        </p>
+                    </div>
+
+                    <ul id="tour-bullets" class="space-y-2.5 text-sm font-medium text-espresso">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> 5-dot Subject Health status tracking</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Direct 1-click portal link (Open Simon)</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Live local weather & BOM radar link</li>
+                    </ul>
+
+                    <div class="pt-2">
+                        <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-outfit font-bold text-espresso hover:text-emerald-700 transition-colors">
+                            <span>Try this view live in the app</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dedicated Mobile PWA Showcase Section (Showing the 4 Phone Screenshots) -->
+    <section id="mobile-pwa" class="py-20 lg:py-28 bg-white border-y border-black/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-pastelBlueInk bg-pastelBlue px-3 py-1 rounded-full">Thumb-First Mobile Architecture</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-4">Built to feel native on your phone.</h2>
+                </div>
+                <p class="text-sage text-base max-w-md">
+                    On screens under 850px, School Tracker transforms from a widescreen sidebar into a floating liquid-pill bottom navigation bar with dedicated mobile sheets.
+                </p>
+            </div>
+
+            <!-- 4 Phone Showcase Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Phone 1: Mobile Dashboard -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-frame w-full max-w-[260px]">
+                        <div class="phone-screen">
+                            <img src="IMG_2353.jpg" alt="Mobile Dashboard View" class="w-full h-auto block">
+                        </div>
+                    </div>
+                    <div class="text-center mt-5 px-2">
+                        <h3 class="font-outfit font-bold text-lg text-espresso">Mobile Dashboard</h3>
+                        <p class="text-sage text-sm mt-1">Compact Bento cards for Subject Health, Today's Goal ring, Simon portal, and live weather.</p>
+                    </div>
+                </div>
+
+                <!-- Phone 2: Quick Add Tab -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-frame w-full max-w-[260px]">
+                        <div class="phone-screen">
+                            <img src="IMG_2356.jpg" alt="Mobile Quick Add Screen" class="w-full h-auto block">
+                        </div>
+                    </div>
+                    <div class="text-center mt-5 px-2">
+                        <h3 class="font-outfit font-bold text-lg text-espresso">Dedicated "+ Add" Tab</h3>
+                        <p class="text-sage text-sm mt-1">Assign homework to a subject, start a SAC deadline countdown, or add a general task in two taps.</p>
+                    </div>
+                </div>
+
+                <!-- Phone 3: Study Beats Mobile -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-frame w-full max-w-[260px]">
+                        <div class="phone-screen">
+                            <img src="IMG_2354.jpg" alt="Mobile Study Beats Spotify Player" class="w-full h-auto block">
+                        </div>
+                    </div>
+                    <div class="text-center mt-5 px-2">
+                        <h3 class="font-outfit font-bold text-lg text-espresso">Pocket Study Beats</h3>
+                        <p class="text-sage text-sm mt-1">Full Spotify Premium remote & in-app web player with recently played tracks and focus playlists.</p>
+                    </div>
+                </div>
+
+                <!-- Phone 4: Custom Floating More Menu -->
+                <div class="flex flex-col items-center">
+                    <div class="phone-frame w-full max-w-[260px]">
+                        <div class="phone-screen">
+                            <img src="IMG_2355.jpg" alt="Mobile Floating Menu Popup" class="w-full h-auto block">
+                        </div>
+                    </div>
+                    <div class="text-center mt-5 px-2">
+                        <h3 class="font-outfit font-bold text-lg text-espresso">Customizable Nav Bar</h3>
+                        <p class="text-sage text-sm mt-1">Pin your 4 favourite tabs to the bottom bar and access AI Tutor, Study Groups, and Search from the pop-up menu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep-Dive Feature Bento Grid -->
+    <section id="features" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-pastelAmberInk bg-pastelAmber px-3 py-1 rounded-full">Engineered for Students</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold mt-4 mb-3">Packed with real tools.</h2>
+            <p class="text-sage text-base sm:text-lg">Every feature in School Tracker was built to replace a separate tab or app you'd normally have open while studying.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-pastelBlue text-pastelBlueInk flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">OCR Timetable Scanner</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Upload a screenshot or PDF of your school timetable. Built-in <strong>Tesseract.js</strong> and <strong>PDF.js</strong> automatically recognise subject codes (like <code>MMA</code>, <code>SPH</code>, <code>ECO</code>, <code>ETA</code>) and populate your 5-day or 10-day fortnightly cycle.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-pastelBlueInk">
+                    <span>Auto-creates subjects</span>
+                    <span>Week 1 & 2 Parity</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-pastelMint text-pastelMintInk flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Socratic AI Tutor</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Guides you through homework with scaffolds and step-by-step questions instead of just handing over the answer. Supports worksheet image uploads, Word docs (<code>.docx</code>), and PDFs—plus can add homework, grades, or calendar events on command.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-pastelMintInk">
+                    <span>Image & PDF analysis</span>
+                    <span>Actionable JSON hooks</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-pastelPink text-pastelPinkInk flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Class Servers & File Relay</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Create private study servers with an 8-character invite code and channels like <code>#general</code>, <code>#files-and-transfers</code>, and <code>#homework-help</code>. Uses a smart Firebase relay that caches messages locally for 10 days so database storage stays lean.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-pastelPinkInk">
+                    <span>Emoji reactions & replies</span>
+                    <span>10-day auto-purge</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-[#1DB954]/15 text-[#15883e] flex items-center justify-center text-xl mb-5">
+                        <i class="fa-brands fa-spotify"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Spotify Web Playback SDK</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Connect your Spotify Premium account via PKCE OAuth. Stream audio directly inside School Tracker or use it as a live remote for your phone or desktop app, complete with playlist browsing and curated focus tracks.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-[#15883e]">
+                    <span>In-App Audio SDK</span>
+                    <span>Seamless Device Transfer</span>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-pastelAmber text-pastelAmberInk flex items-center justify-center text-xl mb-5">
+                        <i class="fa-regular fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Multi-View Calendar & .ICS</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Switch smoothly between Month, Week, 3-Day, Day, and Schedule views with touch-carousel swiping. Automatically blocks out school hours and term holidays, embeds Google Maps for event locations, and imports/exports <code>.ics</code> files.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-pastelAmberInk">
+                    <span>Cross-checks Session #</span>
+                    <span>Apple & Google Cal .ics</span>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="bento-card p-7 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Grades, Pomodoro & Themes</h3>
+                    <p class="text-sage text-sm leading-relaxed">
+                        Every subject has its own workspace for photo notes, file attachments, a 25-minute Pomodoro study timer, and a live grade average calculator. Customise the UI with custom wallpapers, glass transparency, and gradient accents.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-slate-700">
+                    <span>Cmd/Ctrl + K Global Search</span>
+                    <span>Cross-Device Cloud Sync</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Wallpaper & Personalization Banner -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bento-card p-6 sm:p-10 bg-gradient-to-br from-slate-900 to-slate-800 text-white overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 text-emerald-300">
+                        Personalization Engine
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        Make it match your setup.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Upload any custom background wallpaper, dial in the frosted-glass transparency slider, pick custom gradient or solid accent colours, and scale the entire interface from 60% to 140%.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-espresso font-outfit font-bold text-sm hover:bg-pastelMint transition-colors">
+                            <span>Customize Your Dashboard</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <img src="Screenshot 2026-11-29 134631.jpg" onerror="this.onerror=null;this.src='Screenshot 2026-11-29 134631_2.jpg';" alt="School Tracker Custom Wallpaper & Theme" class="w-full h-auto rounded-2xl shadow-2xl border border-white/15">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Install as a PWA + Creator Card -->
+    <section id="install" class="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Install Instructions -->
+            <div class="lg:col-span-7 bento-card p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-pastelMintInk bg-pastelMint px-3 py-1 rounded-full">Install as an App</span>
+                    <h2 class="text-3xl font-extrabold mt-4 mb-3">Get the full-screen app experience.</h2>
+                    <p class="text-sage text-sm sm:text-base mb-8">
+                        School Tracker is a Progressive Web App (PWA). You don't need an app store—open the link on your phone or laptop and install it directly to your Home Screen or Dock.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-mintBase border border-black/5">
+                            <div class="flex items-center gap-2.5 font-outfit font-bold text-base mb-2">
+                                <i class="fa-brands fa-apple text-xl"></i>
+                                <span>iPhone & iPad (Safari)</span>
+                            </div>
+                            <ol class="text-xs sm:text-sm text-sage space-y-1.5 list-decimal list-inside">
+                                <li>Open <strong>School Tracker</strong> in Safari.</li>
+                                <li>Tap the <strong>Share</strong> icon (square with up arrow).</li>
+                                <li>Select <strong>Add to Home Screen</strong>.</li>
+                            </ol>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-mintBase border border-black/5">
+                            <div class="flex items-center gap-2.5 font-outfit font-bold text-base mb-2">
+                                <i class="fa-brands fa-chrome text-lg"></i>
+                                <span>Desktop & Android</span>
+                            </div>
+                            <ol class="text-xs sm:text-sm text-sage space-y-1.5 list-decimal list-inside">
+                                <li>Open <strong>School Tracker</strong> in Chrome or Edge.</li>
+                                <li>Click the <strong>Install App</strong> icon in the address bar (or browser menu).</li>
+                                <li>Launch it straight from your dock or home screen.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-black/5 flex flex-wrap items-center justify-between gap-4">
+                    <div class="text-xs font-semibold text-sage">
+                        Direct App URL: <code class="px-2 py-1 rounded bg-mintBase text-espresso font-mono">https://ellsull10-sys.github.io/School-tracker/</code>
+                    </div>
+                    <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="btn-launch px-6 py-3 rounded-full font-outfit font-bold text-sm inline-flex items-center gap-2">
+                        <span>Open Live PWA</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Developer / Creator Profile Card -->
+            <div class="lg:col-span-5 bento-card p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-pastelBlueInk bg-pastelBlue px-3 py-1 rounded-full">Built by a Student</span>
+                    <h3 class="text-2xl font-extrabold mt-4 mb-2">Designed for real school workflows.</h3>
+                    <p class="text-sage text-sm leading-relaxed mb-6">
+                        Created from the ground up with custom Bento UI tokens, Firebase Authentication & Realtime Database sync, Open-Meteo + BOM weather integration, and zero bloated frameworks.
+                    </p>
+                    <div class="rounded-2xl overflow-hidden border border-black/5 shadow-sm bg-mintBase">
+                        <img src="Screenshot 2026-11-29 134238.png" onerror="this.onerror=null;this.src='Screenshot 2026-11-29 134238_2.png';" alt="Student Profile View" class="w-full h-auto block">
+                    </div>
+                </div>
+                <div class="mt-6 flex items-center justify-between text-xs font-bold text-sage pt-4 border-t border-black/5">
+                    <span>Iona College Geelong • Year 10</span>
+                    <span>E.S Studios</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-black/5 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-slate-600 to-slate-900 flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <span class="font-outfit font-bold text-base text-espresso">School Tracker</span>
+                <span class="text-xs text-sage">• Your Digital Diary</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm font-semibold">
+                <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="text-espresso hover:text-emerald-700 transition-colors inline-flex items-center gap-1.5">
+                    <span>Launch Web App</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Tour Switcher Script -->
+    <script>
+        const tourSlides = [
+            {
+                windowLabel: "Dashboard — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 133426.jpg",
+                imgFallback: "Screenshot 2026-11-29 133426_2.jpg",
+                badge: "Daily Overview",
+                title: "Everything due, right up front.",
+                desc: "The 2-column Bento layout keeps your Subject Health bar, daily study goal ring, live Geelong BOM weather widget, current homework inbox, and mini calendar visible at a single glance.",
+                bullets: [
+                    "5-dot Subject Health status tracking",
+                    "Direct 1-click portal link (Open Simon)",
+                    "Live local weather & BOM radar link"
+                ]
+            },
+            {
+                windowLabel: "Calendar — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 133729.png",
+                imgFallback: "Screenshot 2026-11-29 133729.png",
+                badge: "Smart Scheduling",
+                title: "Full calendar with school-day awareness.",
+                desc: "View your month, week, 3-day, or schedule feed with colour-coded tags for School, Homework, Tasks, Deadlines, and Personal events. Automatically cross-references your timetable to show which session homework is due.",
+                bullets: [
+                    "Auto-blocks weekday school hours & term holidays",
+                    "Colour-coded custom tags & filters",
+                    "One-click .ICS calendar import & export"
+                ]
+            },
+            {
+                windowLabel: "AI Tutor — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 133851.png",
+                imgFallback: "Screenshot 2026-11-29 133851.png",
+                badge: "Guided Learning",
+                title: "An AI Tutor that actually helps you learn.",
+                desc: "Instead of just writing out answers, Tutor Mode uses scaffolding tables and guiding questions so you understand the topic. Attach photos of your notes, PDFs, or Word documents for instant feedback.",
+                bullets: [
+                    "Socratic scaffolding & revision tables",
+                    "Reads uploaded images, PDFs & .docx files",
+                    "Can log homework, grades & calendar events for you"
+                ]
+            },
+            {
+                windowLabel: "Study Groups — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 134025.png",
+                imgFallback: "Screenshot 2026-11-29 134025_2.png",
+                badge: "Real-Time Collaboration",
+                title: "Discord-style servers for your classes.",
+                desc: "Spin up a server for Methods, Physics, or study groups and share an 8-letter invite code. Chat in #general, ask questions in #homework-help, or send notes in #files-and-transfers.",
+                bullets: [
+                    "Instant invite codes & member list",
+                    "Image & document file transfers up to 4MB",
+                    "10-day local device cache keeps cloud storage fast"
+                ]
+            },
+            {
+                windowLabel: "Study Beats — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 134216.jpg",
+                imgFallback: "Screenshot 2026-11-29 134216_2.jpg",
+                badge: "Spotify Integration",
+                title: "Control your study music without leaving.",
+                desc: "Powered by the Spotify Web Playback SDK. Play tracks directly through School Tracker or transfer playback seamlessly to your phone or computer, browse Recently Played, or launch curated focus playlists.",
+                bullets: [
+                    "Live album art, progress scrubbing & device switcher",
+                    "Search any song, artist, or playlist on Spotify",
+                    "1-click Deep Focus, Lo-Fi Beats & Peaceful Piano"
+                ]
+            },
+            {
+                windowLabel: "Custom Appearance — School Tracker",
+                imgPrimary: "Screenshot 2026-11-29 134631.jpg",
+                imgFallback: "Screenshot 2026-11-29 134631_2.jpg",
+                badge: "Custom Themes",
+                title: "Frosted glass, custom wallpapers & gradients.",
+                desc: "Personalize your workspace with custom background photos, adjustable card opacity, custom gradient or solid accent colours, and UI scaling that syncs across your devices.",
+                bullets: [
+                    "Custom photo backgrounds with transparency slider",
+                    "Solid or dual-colour gradient accent builder",
+                    "Adjustable UI scale from 60% to 140%"
+                ]
+            }
+        ];
+
+        function switchTourTab(index) {
+            const slide = tourSlides[index];
+            if (!slide) return;
+
+            const buttons = document.querySelectorAll('#tour-tabs .tab-btn');
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+
+            const imgEl = document.getElementById('tour-image');
+            imgEl.style.opacity = '0.35';
+
+            setTimeout(() => {
+                imgEl.onerror = function () {
+                    this.onerror = null;
+                    this.src = slide.imgFallback;
+                };
+                imgEl.src = slide.imgPrimary;
+                document.getElementById('tour-window-label').textContent = slide.windowLabel;
+                document.getElementById('tour-badge').textContent = slide.badge;
+                document.getElementById('tour-title').textContent = slide.title;
+                document.getElementById('tour-desc').textContent = slide.desc;
+
+                const bulletsEl = document.getElementById('tour-bullets');
+                bulletsEl.innerHTML = slide.bullets.map(b =>
+                    `<li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> <span>${b}</span></li>`
+                ).join('');
+
+                imgEl.style.opacity = '1';
+            }, 120);
+        }
+    </script>
+</body>
+</html>

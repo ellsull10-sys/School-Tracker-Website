@@ -7,26 +7,23 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
 theme: {
 extend: {
 fontFamily: {
-sans: ['DM Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-display: ['Space Grotesk', 'sans-serif'],
+sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+outfit: ['Outfit', 'sans-serif'],
 },
 colors: {
-paper: '#F4F1EA',
-paperDark: '#EAE5D9',
-ink: '#1E2421',
-mutedInk: '#545D58',
-forest: '#2B4C3F',
-forestDark: '#1E362D',
-ochre: '#E2A03F',
-ochreTint: '#F9EEDB',
-line: '#D6CFC2',
+canvas: '#F6F5F2',
+surface: '#ECEAE4',
+ink: '#222423',
+subtle: '#6E716E',
+sage: '#4A6B5D',
+sageSoft: '#E3EAE6',
+hairline: '#E2E0D8',
 }
 }
 }
@@ -34,13 +31,13 @@ line: '#D6CFC2',
 </script>
 <style>
 body {
-background-color: #F4F1EA;
-color: #1E2421;
+background-color: #F6F5F2;
+color: #222423;
 overflow-x: hidden;
 }
-h1, h2, h3, .font-display {
-font-family: 'Space Grotesk', sans-serif;
-letter-spacing: -0.03em;
+h1, h2, h3, .font-outfit {
+font-family: 'Outfit', sans-serif;
+letter-spacing: -0.025em;
 }
 .no-scrollbar::-webkit-scrollbar {
 display: none;
@@ -49,239 +46,159 @@ display: none;
 -ms-overflow-style: none;
 scrollbar-width: none;
 }
-.raw-card {
+.min-card {
 background: #FFFFFF;
-border: 2px solid #1E2421;
-border-radius: 18px;
-box-shadow: 5px 5px 0px #1E2421;
-transition: transform 0.15s ease, box-shadow 0.15s ease;
+border: 1px solid #E2E0D8;
+border-radius: 20px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.raw-card:hover {
-transform: translate(-2px, -2px);
-box-shadow: 7px 7px 0px #1E2421;
-}
-.raw-btn {
-display: inline-flex;
-align-items: center;
-gap: 10px;
-background-color: #2B4C3F;
-color: #F4F1EA;
-border: 2px solid #1E2421;
-border-radius: 12px;
-padding: 12px 22px;
-font-family: 'Space Grotesk', sans-serif;
-font-weight: 700;
-box-shadow: 4px 4px 0px #1E2421;
-transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-}
-.raw-btn:hover {
-background-color: #1E362D;
-transform: translate(-1px, -1px);
-box-shadow: 5px 5px 0px #1E2421;
-}
-.raw-btn:active {
-transform: translate(2px, 2px);
-box-shadow: 1px 1px 0px #1E2421;
-}
-.raw-btn-secondary {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-background-color: #FFFFFF;
-color: #1E2421;
-border: 2px solid #1E2421;
-border-radius: 12px;
-padding: 12px 20px;
-font-family: 'Space Grotesk', sans-serif;
-font-weight: 700;
-box-shadow: 4px 4px 0px #1E2421;
-transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-.raw-btn-secondary:hover {
-transform: translate(-1px, -1px);
-box-shadow: 5px 5px 0px #1E2421;
-}
-.raw-btn-secondary:active {
-transform: translate(2px, 2px);
-box-shadow: 1px 1px 0px #1E2421;
+.min-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 12px 28px rgba(34, 36, 35, 0.04);
 }
 </style>
 </head>
-<body class="antialiased selection:bg-ochreTint selection:text-ink">
-<!-- Top Bar -->
-<div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
-<header class="bg-white border-2 border-ink rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-[4px_4px_0px_#1E2421]">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-lg bg-forest border-2 border-ink flex items-center justify-center text-paper text-sm">
-<i class="fa-solid fa-check"></i>
+<body class="antialiased selection:bg-sageSoft selection:text-ink">
+<!-- Minimal Header -->
+<header class="max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<!-- Actual App Logo from Splash Screen -->
+<div class="w-9 h-9 rounded-xl bg-sageSoft border border-sage/20 flex items-center justify-center text-sage">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+<path d="M15 2H9a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1Z"></path>
+<path d="m9 14 2 2 4-4"></path>
+</svg>
 </div>
-<span class="font-display font-bold text-lg text-ink">School Tracker</span>
+<span class="font-outfit font-bold text-lg text-ink">School Tracker</span>
 </div>
-<nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-mutedInk">
-<a href="#features" class="hover:text-ink underline-offset-4 hover:underline">Features</a>
-<a href="#get-app" class="hover:text-ink underline-offset-4 hover:underline">Open App</a>
-</nav>
-<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="bg-ochre text-ink border-2 border-ink px-4 py-1.5 rounded-lg font-display font-bold text-sm hover:bg-amber-400 transition-colors">
-Open App ↗
+<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="bg-ink text-canvas hover:bg-sage transition-colors px-5 py-2 rounded-full font-outfit font-semibold text-sm">
+Open App
 </a>
 </header>
-</div>
-<!-- Banner -->
-<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-<div class="lg:col-span-5">
-<div class="inline-block bg-ochre text-ink border-2 border-ink shadow-[3px_3px_0px_#1E2421] px-3 py-1 rounded-md text-xs font-bold mb-5">
-Desktop & Mobile PWA
-</div>
-<h1 class="text-5xl sm:text-6xl font-bold text-ink leading-[1.05] mb-3">
+<!-- Clean Hero Banner -->
+<section class="max-w-5xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20">
+<div class="max-w-xl mb-10">
+<h1 class="text-4xl sm:text-5xl font-bold text-ink leading-tight mb-2">
 School Tracker
 </h1>
-<p class="text-mutedInk text-xl sm:text-2xl font-medium mb-8">
+<p class="text-subtle text-lg sm:text-xl mb-7">
 App for students.
 </p>
-<div class="flex flex-wrap items-center gap-4">
-<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="raw-btn text-base">
+<div class="flex flex-wrap items-center gap-3">
+<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="bg-sage text-white hover:opacity-90 transition-opacity px-6 py-3 rounded-full font-outfit font-semibold text-sm sm:text-base inline-flex items-center gap-2">
 <span>Open Web App</span>
-<i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
 </a>
-<a href="#features" class="raw-btn-secondary text-base">
-<span>Screenshots</span>
+<a href="#overview" class="bg-white text-ink border border-hairline hover:bg-surface transition-colors px-6 py-3 rounded-full font-outfit font-semibold text-sm sm:text-base">
+Screenshots
 </a>
 </div>
 </div>
-<div class="lg:col-span-7 relative">
-<div class="raw-card p-2.5 bg-paperDark">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-white">
-<img src="Screenshot 2026-11-29 133412.png" alt="School Tracker Desktop" class="w-full h-auto block">
+<!-- Primary Preview -->
+<div class="relative">
+<div class="bg-white p-2 sm:p-3 rounded-[24px] border border-hairline shadow-sm">
+<div class="rounded-2xl overflow-hidden bg-surface">
+<img data-img="Screenshot 2026-11-29 133412" alt="School Tracker Desktop" class="w-full h-auto block">
 </div>
 </div>
-<div class="hidden sm:block absolute -bottom-6 -left-5 w-36 bg-ink p-1.5 rounded-[22px] border-2 border-ink shadow-[5px_5px_0px_#2B4C3F]">
-<img src="IMG_2353.PNG" alt="School Tracker Mobile" class="w-full h-auto rounded-[16px]">
-</div>
+<!-- Subtle Phone Overlay -->
+<div class="hidden md:block absolute -bottom-6 right-6 w-40 bg-ink p-1.5 rounded-[26px] shadow-lg">
+<img data-img="IMG_2353" alt="School Tracker Mobile" class="w-full h-auto rounded-[20px] block">
 </div>
 </div>
 </section>
-<!-- Feature Bar -->
-<div class="border-y-2 border-ink bg-paperDark py-3.5 px-4">
-<div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-display font-bold text-ink">
-<span>Timetables</span>
-<span>•</span>
-<span>Homework & Deadlines</span>
-<span>•</span>
-<span>AI Tutor</span>
-<span>•</span>
-<span>Class Chats</span>
-<span>•</span>
-<span>Spotify</span>
-</div>
-</div>
-<!-- Scrollable Feature Overview -->
-<section id="features" class="py-14 sm:py-20">
-<div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 mb-8">
-<h2 class="text-3xl sm:text-4xl font-bold text-ink">
-Overview
-</h2>
+<!-- Minimal Horizontal Scroll Overview -->
+<section id="overview" class="py-14 sm:py-20 border-t border-hairline">
+<div class="max-w-5xl mx-auto px-5 sm:px-8 flex items-center justify-between mb-8">
+<h2 class="text-2xl sm:text-3xl font-bold text-ink">Overview</h2>
 <div class="flex items-center gap-2">
-<button type="button" onclick="scrollFeatures(-1)" aria-label="Scroll left" class="w-10 h-10 rounded-lg bg-white border-2 border-ink flex items-center justify-center text-ink hover:bg-ochre transition-colors shadow-[2px_2px_0px_#1E2421]">
-<i class="fa-solid fa-arrow-left text-sm"></i>
+<button type="button" onclick="scrollFeatures(-1)" aria-label="Previous" class="w-9 h-9 rounded-full bg-white border border-hairline flex items-center justify-center text-ink hover:bg-surface transition-colors">
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
-<button type="button" onclick="scrollFeatures(1)" aria-label="Scroll right" class="w-10 h-10 rounded-lg bg-white border-2 border-ink flex items-center justify-center text-ink hover:bg-ochre transition-colors shadow-[2px_2px_0px_#1E2421]">
-<i class="fa-solid fa-arrow-right text-sm"></i>
+<button type="button" onclick="scrollFeatures(1)" aria-label="Next" class="w-9 h-9 rounded-full bg-white border border-hairline flex items-center justify-center text-ink hover:bg-surface transition-colors">
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </button>
 </div>
 </div>
-<div id="feature-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 sm:px-[max(1.5rem,calc((100vw-64rem)/2+1.5rem))] pb-6">
-<!-- Card 1 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 133412.png" alt="Dashboard" class="w-full h-full object-cover object-top">
+<div id="feature-track" class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar px-5 sm:px-[max(2rem,calc((100vw-64rem)/2+2rem))] pb-4">
+<!-- 1. Dashboard -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 133412" alt="Dashboard" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Dashboard</h3>
-<p class="text-mutedInk text-sm">
-Subjects, daily goals, weather, portal shortcut, and due homework.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Dashboard</h3>
+<p class="text-subtle text-sm">Subjects, daily goals, weather, and due homework.</p>
 </div>
-<!-- Card 2 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10] flex items-center justify-center gap-3 p-2.5">
-<img src="IMG_2353.PNG" alt="Mobile Dashboard" class="h-full w-auto rounded-lg border border-ink shadow-sm">
-<img src="IMG_2356.PNG" alt="Mobile Quick Add" class="h-full w-auto rounded-lg border border-ink shadow-sm">
-<img src="IMG_2355.PNG" alt="Mobile Menu" class="h-full w-auto rounded-lg border border-ink shadow-sm">
+<!-- 2. Mobile PWA -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10] flex items-center justify-center gap-3 p-3">
+<img data-img="IMG_2353" alt="Mobile Dashboard" class="h-full w-auto rounded-lg shadow-sm">
+<img data-img="IMG_2356" alt="Mobile Add" class="h-full w-auto rounded-lg shadow-sm">
+<img data-img="IMG_2355" alt="Mobile Menu" class="h-full w-auto rounded-lg shadow-sm">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Mobile View</h3>
-<p class="text-mutedInk text-sm">
-Bottom navigation bar and quick-add sheets for phones.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Mobile View</h3>
+<p class="text-subtle text-sm">Built for phones with quick-add sheets and bottom navigation.</p>
 </div>
-<!-- Card 3 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 133729.png" alt="Calendar" class="w-full h-full object-cover object-top">
+<!-- 3. Calendar -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 133729" alt="Calendar" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Calendar & Timetable</h3>
-<p class="text-mutedInk text-sm">
-Scan a timetable PDF or image to set up 5- and 10-day cycles.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Calendar & Timetable</h3>
+<p class="text-subtle text-sm">Scan a timetable PDF or image for 5- and 10-day cycles.</p>
 </div>
-<!-- Card 4 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 133851.png" alt="AI Tutor" class="w-full h-full object-cover object-top">
+<!-- 4. AI Tutor -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 133851" alt="AI Tutor" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">AI Tutor</h3>
-<p class="text-mutedInk text-sm">
-Step-by-step study help with image, PDF, and Word file uploads.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">AI Tutor</h3>
+<p class="text-subtle text-sm">Study help with image, PDF, and document uploads.</p>
 </div>
-<!-- Card 5 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134025.png" alt="Class Chats" class="w-full h-full object-cover object-top">
+<!-- 5. Class Chats -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 134025" alt="Class Chats" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Class Chats</h3>
-<p class="text-mutedInk text-sm">
-Invite-code servers with text channels and file sharing.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Class Chats</h3>
+<p class="text-subtle text-sm">Private invite-code servers for messaging and file sharing.</p>
 </div>
-<!-- Card 6 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134216.png" alt="Spotify" class="w-full h-full object-cover object-top">
+<!-- 6. Spotify -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 134216" alt="Spotify" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Spotify</h3>
-<p class="text-mutedInk text-sm">
-Play music, switch devices, and browse focus playlists.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Spotify</h3>
+<p class="text-subtle text-sm">Playback controls and focus playlists built in.</p>
 </div>
-<!-- Card 7 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
-<div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134631.png" alt="Themes" class="w-full h-full object-cover object-top">
+<!-- 7. Themes -->
+<div class="min-card snap-center shrink-0 w-[84vw] sm:w-[400px] p-4">
+<div class="rounded-xl overflow-hidden border border-hairline bg-surface mb-4 aspect-[16/10]">
+<img data-img="Screenshot 2026-11-29 134631" alt="Themes" class="w-full h-full object-cover object-top">
 </div>
-<h3 class="text-lg font-bold text-ink mb-1">Wallpapers & Colours</h3>
-<p class="text-mutedInk text-sm">
-Custom background photos, transparency sliders, and accent colours.
-</p>
+<h3 class="text-base font-bold text-ink mb-1">Wallpapers & Colours</h3>
+<p class="text-subtle text-sm">Custom background images and accent colours.</p>
 </div>
 </div>
 </section>
-<!-- Download / Open Section -->
-<section id="get-app" class="pb-16 sm:pb-24 px-4 sm:px-6 max-w-3xl mx-auto">
-<div class="raw-card p-8 sm:p-12 text-center bg-white">
-<h2 class="text-3xl sm:text-4xl font-bold text-ink mb-3">
+<!-- Download / Open Link -->
+<section class="max-w-3xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+<div class="min-card p-8 sm:p-12 text-center">
+<h2 class="text-2xl sm:text-3xl font-bold text-ink mb-2">
 Get School Tracker
 </h2>
-<p class="text-mutedInk text-base max-w-md mx-auto mb-7">
-Open the web app below. On iPhone tap <strong>Share → Add to Home Screen</strong>, or click <strong>Install</strong> in Chrome.
+<p class="text-subtle text-sm sm:text-base max-w-md mx-auto mb-7">
+Open the app below. Tap <strong>Share → Add to Home Screen</strong> on iPhone or <strong>Install</strong> in Chrome to save it to your device.
 </p>
-<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="raw-btn text-lg">
+<a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="bg-ink text-canvas hover:bg-sage transition-colors px-7 py-3.5 rounded-full font-outfit font-semibold text-sm sm:text-base inline-flex items-center gap-2">
 <span>Open App</span>
-<i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
 </a>
 </div>
 </section>
-<!-- Footer -->
-<footer class="py-6 text-center text-xs font-semibold text-mutedInk border-t-2 border-ink bg-paperDark">
+<!-- Minimal Footer -->
+<footer class="py-8 text-center text-xs text-subtle border-t border-hairline">
 School Tracker • E.S Studios
 </footer>
 <script>
@@ -289,10 +206,28 @@ function scrollFeatures(direction) {
 const track = document.getElementById('feature-track');
 if (!track) return;
 track.scrollBy({
-left: direction * 444,
+left: direction * 420,
 behavior: 'smooth'
 });
 }
+// Automatically try .png, .PNG, .jpg, and _2 variants so every screenshot loads cleanly
+document.querySelectorAll('img[data-img]').forEach(img => {
+const base = img.getAttribute('data-img');
+const candidates = [
+⁠${base}.png⁠,
+⁠${base}.PNG⁠,
+⁠${base}.jpg⁠,
+⁠${base}_2.png⁠,
+⁠${base}_2.jpg⁠
+];
+let idx = 0;
+function tryNext() {
+if (idx >= candidates.length) return;
+img.src = candidates[idx++];
+}
+img.onerror = tryNext;
+tryNext();
+});
 </script>
 </body>
 </html>

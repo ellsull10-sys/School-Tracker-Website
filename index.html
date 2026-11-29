@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>School Tracker — My Digital Diary</title>
+<title>School Tracker</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>
 tailwind.config = {
@@ -49,7 +49,6 @@ display: none;
 -ms-overflow-style: none;
 scrollbar-width: none;
 }
-/* Tactile, slightly imperfect hard-offset shadow look */
 .raw-card {
 background: #FFFFFF;
 border: 2px solid #1E2421;
@@ -106,16 +105,10 @@ box-shadow: 5px 5px 0px #1E2421;
 transform: translate(2px, 2px);
 box-shadow: 1px 1px 0px #1E2421;
 }
-.sticky-note {
-background-color: #E2A03F;
-color: #1E2421;
-border: 2px solid #1E2421;
-box-shadow: 3px 3px 0px #1E2421;
-}
 </style>
 </head>
 <body class="antialiased selection:bg-ochreTint selection:text-ink">
-<!-- 1. SIMPLE TOP HEADER -->
+<!-- Top Bar -->
 <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
 <header class="bg-white border-2 border-ink rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-[4px_4px_0px_#1E2421]">
 <div class="flex items-center gap-2.5">
@@ -125,77 +118,69 @@ box-shadow: 3px 3px 0px #1E2421;
 <span class="font-display font-bold text-lg text-ink">School Tracker</span>
 </div>
 <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-mutedInk">
-<a href="#features" class="hover:text-ink underline-offset-4 hover:underline">Screenshots</a>
-<a href="#story" class="hover:text-ink underline-offset-4 hover:underline">Why I Made It</a>
-<a href="#get-app" class="hover:text-ink underline-offset-4 hover:underline">Get the App</a>
+<a href="#features" class="hover:text-ink underline-offset-4 hover:underline">Features</a>
+<a href="#get-app" class="hover:text-ink underline-offset-4 hover:underline">Open App</a>
 </nav>
 <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="bg-ochre text-ink border-2 border-ink px-4 py-1.5 rounded-lg font-display font-bold text-sm hover:bg-amber-400 transition-colors">
 Open App ↗
 </a>
 </header>
 </div>
-<!-- 2. HERO BANNER -->
-<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-16">
+<!-- Banner -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-<!-- Left Side -->
-<div class="lg:col-span-6">
-<div class="inline-block sticky-note px-3 py-1 rounded-md text-xs font-bold mb-5 -rotate-1">
-Made by a student • Works on Laptop & Phone
+<div class="lg:col-span-5">
+<div class="inline-block bg-ochre text-ink border-2 border-ink shadow-[3px_3px_0px_#1E2421] px-3 py-1 rounded-md text-xs font-bold mb-5">
+Desktop & Mobile PWA
 </div>
-<h1 class="text-4xl sm:text-5xl font-bold text-ink leading-[1.08] mb-4">
-I got sick of using five different apps just to keep up with school.
+<h1 class="text-5xl sm:text-6xl font-bold text-ink leading-[1.05] mb-3">
+School Tracker
 </h1>
-<p class="text-mutedInk text-base sm:text-lg leading-relaxed mb-7">
-So I built <strong>School Tracker</strong>. It's a free web app that puts my timetable, homework deadlines, class group chats, AI study help, and Spotify player all on one screen.
+<p class="text-mutedInk text-xl sm:text-2xl font-medium mb-8">
+App for students.
 </p>
 <div class="flex flex-wrap items-center gap-4">
 <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="raw-btn text-base">
-<span>Launch School Tracker</span>
+<span>Open Web App</span>
 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
 </a>
 <a href="#features" class="raw-btn-secondary text-base">
-<span>See How It Works</span>
+<span>Screenshots</span>
 </a>
 </div>
 </div>
-<!-- Right Side Screenshot Stack -->
-<div class="lg:col-span-6 relative">
+<div class="lg:col-span-7 relative">
 <div class="raw-card p-2.5 bg-paperDark">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-white">
-<img src="Screenshot 2026-11-29 133412.png" alt="Desktop Dashboard View" class="w-full h-auto block">
+<img src="Screenshot 2026-11-29 133412.png" alt="School Tracker Desktop" class="w-full h-auto block">
 </div>
 </div>
-<!-- Phone Overlap -->
 <div class="hidden sm:block absolute -bottom-6 -left-5 w-36 bg-ink p-1.5 rounded-[22px] border-2 border-ink shadow-[5px_5px_0px_#2B4C3F]">
-<img src="IMG_2353.PNG" alt="Phone Dashboard View" class="w-full h-auto rounded-[16px]">
-</div>
-<!-- Handwritten-style tag -->
-<div class="absolute -top-3 right-4 bg-forest text-paper border-2 border-ink px-3.5 py-1 rounded-lg font-display font-bold text-xs rotate-2">
-No downloads needed
+<img src="IMG_2353.PNG" alt="School Tracker Mobile" class="w-full h-auto rounded-[16px]">
 </div>
 </div>
 </div>
 </section>
-<!-- 3. STRAIGHTFORWARD FEATURE BAND -->
+<!-- Feature Bar -->
 <div class="border-y-2 border-ink bg-paperDark py-3.5 px-4">
 <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-display font-bold text-ink">
-<span>• 5 & 10-Day Timetables</span>
-<span>• Homework & SAC Countdowns</span>
-<span>• AI Tutor (With Photo/PDF Upload)</span>
-<span>• Class Servers & File Sharing</span>
-<span>• Built-In Spotify Controls</span>
+<span>Timetables</span>
+<span>•</span>
+<span>Homework & Deadlines</span>
+<span>•</span>
+<span>AI Tutor</span>
+<span>•</span>
+<span>Class Chats</span>
+<span>•</span>
+<span>Spotify</span>
 </div>
 </div>
-<!-- 4. HORIZONTAL SCROLL SCREENSHOT GALLERY -->
+<!-- Scrollable Feature Overview -->
 <section id="features" class="py-14 sm:py-20">
-<div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-<div>
-<p class="text-xs font-bold uppercase tracking-wider text-forest mb-1">App Walkthrough</p>
+<div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 mb-8">
 <h2 class="text-3xl sm:text-4xl font-bold text-ink">
-What's actually inside it
+Overview
 </h2>
-</div>
-<!-- Scroll Buttons -->
 <div class="flex items-center gap-2">
 <button type="button" onclick="scrollFeatures(-1)" aria-label="Scroll left" class="w-10 h-10 rounded-lg bg-white border-2 border-ink flex items-center justify-center text-ink hover:bg-ochre transition-colors shadow-[2px_2px_0px_#1E2421]">
 <i class="fa-solid fa-arrow-left text-sm"></i>
@@ -205,169 +190,106 @@ What's actually inside it
 </button>
 </div>
 </div>
-<!-- Horizontal Scroll Track -->
 <div id="feature-track" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar px-4 sm:px-[max(1.5rem,calc((100vw-64rem)/2+1.5rem))] pb-6">
 <!-- Card 1 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 133412.png" alt="Main Dashboard" class="w-full h-full object-cover object-top">
+<img src="Screenshot 2026-11-29 133412.png" alt="Dashboard" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">1. The Main Dashboard</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Home</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Shows how you're tracking in every subject with coloured dots, your daily goal ring, local weather, a one-tap Simon portal link, and what homework is due next.
+<h3 class="text-lg font-bold text-ink mb-1">Dashboard</h3>
+<p class="text-mutedInk text-sm">
+Subjects, daily goals, weather, portal shortcut, and due homework.
 </p>
-</div>
 </div>
 <!-- Card 2 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10] flex items-center justify-center gap-3 p-2.5">
-<img src="IMG_2353.PNG" alt="Phone Home" class="h-full w-auto rounded-lg border border-ink shadow-sm">
-<img src="IMG_2356.PNG" alt="Phone Add Menu" class="h-full w-auto rounded-lg border border-ink shadow-sm">
-<img src="IMG_2355.PNG" alt="Phone Navigation" class="h-full w-auto rounded-lg border border-ink shadow-sm">
+<img src="IMG_2353.PNG" alt="Mobile Dashboard" class="h-full w-auto rounded-lg border border-ink shadow-sm">
+<img src="IMG_2356.PNG" alt="Mobile Quick Add" class="h-full w-auto rounded-lg border border-ink shadow-sm">
+<img src="IMG_2355.PNG" alt="Mobile Menu" class="h-full w-auto rounded-lg border border-ink shadow-sm">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">2. Proper Phone Layout</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">iOS & Android</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-On mobile it switches to a bottom bar so you can reach everything with one thumb and quickly add homework or SAC dates before walking out of class.
+<h3 class="text-lg font-bold text-ink mb-1">Mobile View</h3>
+<p class="text-mutedInk text-sm">
+Bottom navigation bar and quick-add sheets for phones.
 </p>
-</div>
 </div>
 <!-- Card 3 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 133729.png" alt="Calendar View" class="w-full h-full object-cover object-top">
+<img src="Screenshot 2026-11-29 133729.png" alt="Calendar" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">3. Calendar & Timetable Scanner</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Schedule</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Upload a screenshot or PDF of your timetable and it automatically reads your subject codes to set up your 5-day or 10-day school cycle.
+<h3 class="text-lg font-bold text-ink mb-1">Calendar & Timetable</h3>
+<p class="text-mutedInk text-sm">
+Scan a timetable PDF or image to set up 5- and 10-day cycles.
 </p>
 </div>
-</div>
 <!-- Card 4 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
 <img src="Screenshot 2026-11-29 133851.png" alt="AI Tutor" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">4. AI Study Tutor</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Homework Help</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Instead of just spitting out answers, it helps break down hard topics step by step. You can attach photos of worksheets, PDFs, or Word docs.
+<h3 class="text-lg font-bold text-ink mb-1">AI Tutor</h3>
+<p class="text-mutedInk text-sm">
+Step-by-step study help with image, PDF, and Word file uploads.
 </p>
-</div>
 </div>
 <!-- Card 5 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134025.png" alt="Class Chat Servers" class="w-full h-full object-cover object-top">
+<img src="Screenshot 2026-11-29 134025.png" alt="Class Chats" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">5. Class Servers & File Sharing</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Group Chat</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Create a server for a class, share the invite code, and send notes or files to classmates. Messages auto-delete locally after 10 days to keep things clean.
+<h3 class="text-lg font-bold text-ink mb-1">Class Chats</h3>
+<p class="text-mutedInk text-sm">
+Invite-code servers with text channels and file sharing.
 </p>
-</div>
 </div>
 <!-- Card 6 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134216.png" alt="Study Beats" class="w-full h-full object-cover object-top">
+<img src="Screenshot 2026-11-29 134216.png" alt="Spotify" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">6. Spotify Study Beats</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Music</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Link your Spotify Premium account to control music, switch playback between your phone and laptop, or throw on a focus playlist without leaving the tab.
+<h3 class="text-lg font-bold text-ink mb-1">Spotify</h3>
+<p class="text-mutedInk text-sm">
+Play music, switch devices, and browse focus playlists.
 </p>
-</div>
 </div>
 <!-- Card 7 -->
-<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[430px] p-4 flex flex-col justify-between">
-<div>
+<div class="raw-card snap-center shrink-0 w-[85vw] sm:w-[420px] p-4">
 <div class="rounded-xl overflow-hidden border-2 border-ink bg-paperDark mb-4 aspect-[16/10]">
-<img src="Screenshot 2026-11-29 134631.png" alt="Custom Themes" class="w-full h-full object-cover object-top">
+<img src="Screenshot 2026-11-29 134631.png" alt="Themes" class="w-full h-full object-cover object-top">
 </div>
-<div class="flex items-center justify-between mb-1.5">
-<h3 class="text-lg font-bold text-ink">7. Custom Wallpapers & Colours</h3>
-<span class="text-xs font-bold px-2 py-0.5 rounded bg-ochreTint border border-ink text-ink">Customise</span>
-</div>
-<p class="text-mutedInk text-sm leading-relaxed">
-Upload your own background image, tweak the glass transparency, and change the accent colours so it doesn't look like everyone else's screen.
-</p>
-</div>
-</div>
-</div>
-</section>
-<!-- 5. HONEST ABOUT SECTION -->
-<section id="story" class="bg-forest text-paper border-y-2 border-ink py-14 sm:py-20 px-4 sm:px-6">
-<div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-<div class="md:col-span-5 flex justify-center">
-<div class="bg-ochre p-2.5 rounded-2xl border-2 border-ink shadow-[6px_6px_0px_#1E2421] -rotate-1">
-<img src="IMG_2354.PNG" alt="Spotify on Phone" class="w-44 sm:w-48 h-auto rounded-xl border-2 border-ink">
-</div>
-</div>
-<div class="md:col-span-7">
-<span class="inline-block bg-ochre text-ink border border-ink font-display font-bold text-xs px-2.5 py-0.5 rounded mb-3">
-E.S Studios
-</span>
-<h2 class="text-3xl sm:text-4xl font-bold mb-4 text-white">
-Built for real school days, not a tech demo.
-</h2>
-<p class="text-paper/90 text-base leading-relaxed mb-4">
-Most school planners are either clunky, covered in ads, or missing half the tools you actually need while studying. I built School Tracker as a Progressive Web App (PWA) so it loads fast, syncs my data in the cloud, and works whether I'm at my desk or checking my phone on the bus.
-</p>
-<p class="text-paper/80 text-sm">
-It's completely free to use—you can sign in to sync across devices or jump straight in with guest mode.
+<h3 class="text-lg font-bold text-ink mb-1">Wallpapers & Colours</h3>
+<p class="text-mutedInk text-sm">
+Custom background photos, transparency sliders, and accent colours.
 </p>
 </div>
 </div>
 </section>
-<!-- 6. SIMPLE DOWNLOAD / OPEN LINK -->
-<section id="get-app" class="py-16 sm:py-20 px-4 sm:px-6 max-w-3xl mx-auto">
-<div class="raw-card p-7 sm:p-12 text-center bg-white">
+<!-- Download / Open Section -->
+<section id="get-app" class="pb-16 sm:pb-24 px-4 sm:px-6 max-w-3xl mx-auto">
+<div class="raw-card p-8 sm:p-12 text-center bg-white">
 <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-3">
-Try School Tracker
+Get School Tracker
 </h2>
-<p class="text-mutedInk text-base max-w-lg mx-auto mb-7">
-Click below to open the live web app. If you want it on your home screen like a normal app, tap <strong>Share → Add to Home Screen</strong> on iPhone, or click <strong>Install</strong> in your browser's address bar on desktop.
+<p class="text-mutedInk text-base max-w-md mx-auto mb-7">
+Open the web app below. On iPhone tap <strong>Share → Add to Home Screen</strong>, or click <strong>Install</strong> in Chrome.
 </p>
 <a href="https://ellsull10-sys.github.io/School-tracker/" target="_blank" rel="noopener noreferrer" class="raw-btn text-lg">
-<span>Open School Tracker</span>
+<span>Open App</span>
 <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
 </a>
-<div class="mt-5 text-xs font-semibold text-mutedInk">
-https://ellsull10-sys.github.io/School-tracker/
-</div>
 </div>
 </section>
 <!-- Footer -->
 <footer class="py-6 text-center text-xs font-semibold text-mutedInk border-t-2 border-ink bg-paperDark">
-Made by E.S Studios • School Tracker
+School Tracker • E.S Studios
 </footer>
 <script>
 function scrollFeatures(direction) {
 const track = document.getElementById('feature-track');
 if (!track) return;
 track.scrollBy({
-left: direction * 454,
+left: direction * 444,
 behavior: 'smooth'
 });
 }
